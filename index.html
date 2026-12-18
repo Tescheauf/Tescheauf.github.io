@@ -4,13 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>个人主页</title>
+<meta name="description" content="Portfolio of Tescheauf: LabReady, GBU World and Core Run — Sky Vault.">
+<title>Tescheauf — Portfolio</title>
 <style>
   :root {
     --bg: #04060a;
     --text: #e7eefb;
+    --muted: rgba(206, 220, 240, 0.76);
     --glow: rgba(64, 148, 255, 0.55);
     --hairline: rgba(90, 165, 255, 0.45);
+    --accent: #8cc4ff;
+    --border: rgba(120, 165, 255, 0.22);
+    --card: rgba(11, 19, 34, 0.74);
   }
 
   *,
@@ -20,17 +25,12 @@
   }
 
   html {
-    height: 100%;
+    scroll-behavior: smooth;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: clamp(1.5rem, 7vw, 5rem);
     background-color: var(--bg);
     background-image:
       radial-gradient(58rem 30rem at 50% -12%, rgba(30, 111, 255, 0.20), transparent 64%),
@@ -42,18 +42,39 @@
                  "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-wrap: anywhere;
     overflow-x: hidden;
   }
 
-  /* 一条极细的发光竖线，作为唯一的装饰元素 */
-  .lines {
-    position: relative;
-    width: 100%;
-    max-width: 31rem;
-    padding-left: clamp(1.1rem, 4vw, 1.75rem);
+  .page {
+    width: min(100% - 2.5rem, 62rem);
+    margin-inline: auto;
+    padding: clamp(2.25rem, 6vw, 4.25rem) 0 2.5rem;
   }
 
-  .lines::before {
+  a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: #ffffff;
+  }
+
+  a:focus-visible {
+    outline: 2px solid #9cc8ff;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .site-header {
+    position: relative;
+    padding-left: clamp(1.1rem, 4vw, 1.75rem);
+    animation: rise 800ms cubic-bezier(0.22, 0.65, 0.3, 1) both;
+  }
+
+  .site-header::before {
     content: "";
     position: absolute;
     left: 0;
@@ -68,89 +89,416 @@
       var(--hairline) 82%,
       transparent
     );
-    box-shadow: 0 0 12px rgba(64, 148, 255, 0.55);
+    box-shadow: 0 0 12px var(--glow);
   }
 
-  /* 一组 = 一句中文 + 对应英文，整组一起入场 */
-  .pair {
-    opacity: 0;
-    transform: translateY(0.55em);
-    animation: rise 900ms cubic-bezier(0.22, 0.65, 0.3, 1) forwards;
-  }
-
-  .pair + .pair {
-    margin-top: clamp(1.15rem, 3.6vw, 1.7rem);
-  }
-
-  .pair:nth-child(1) { animation-delay: 120ms; }
-  .pair:nth-child(2) { animation-delay: 300ms; }
-  .pair:nth-child(3) { animation-delay: 480ms; }
-
-  .pair p {
+  .eyebrow {
     margin: 0;
-    text-wrap: pretty;
-    overflow-wrap: break-word;
+    color: #8fb6ee;
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
   }
 
-  /* 中文主行 */
-  .zh {
+  h1 {
+    margin: 0.18rem 0 0;
+    font-size: clamp(2.5rem, 9vw, 4.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+
+  .intro {
+    margin-top: 1.1rem;
+    max-width: 42rem;
+  }
+
+  .intro .zh {
+    margin: 0;
     font-size: clamp(1.02rem, 0.92rem + 0.95vw, 1.34rem);
     line-height: 1.85;
     letter-spacing: 0.03em;
+    text-wrap: pretty;
     text-shadow: 0 0 22px rgba(64, 148, 255, 0.22);
   }
 
-  /* 英文行：字号小一档、亮度略降，仍保证对比度 */
-  .pair .en {
-    margin-top: 0.42em;
-    font-size: clamp(0.82rem, 0.76rem + 0.42vw, 0.98rem);
-    line-height: 1.5;
-    letter-spacing: 0.01em;
-    color: rgba(206, 220, 240, 0.74);
+  .intro .en {
+    margin: 0.55rem 0 0;
+    color: var(--muted);
+    font-size: clamp(0.86rem, 0.8rem + 0.4vw, 1rem);
+    line-height: 1.6;
+    text-wrap: pretty;
     text-shadow: 0 0 16px rgba(64, 148, 255, 0.16);
   }
 
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    margin-top: 1.35rem;
+    font-size: 0.88rem;
+  }
+
+  .site-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 0.12rem;
+  }
+
+  .site-nav a:hover {
+    color: #ffffff;
+    border-bottom-color: var(--hairline);
+  }
+
+  .projects {
+    padding-top: clamp(2.75rem, 7vw, 4.5rem);
+    scroll-margin-top: 1rem;
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.85rem;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.55rem, 1.3rem + 1vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .section-head .zh-label {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+
+  .section-sub {
+    margin: 0.45rem 0 0;
+    max-width: 46rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+    gap: 1.15rem;
+    margin-top: 1.5rem;
+  }
+
+  .project {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--card);
+    animation: rise 700ms cubic-bezier(0.22, 0.65, 0.3, 1) both;
+  }
+
+  .project:nth-child(2) {
+    animation-delay: 110ms;
+  }
+
+  .project:nth-child(3) {
+    animation-delay: 220ms;
+  }
+
+  .project .kicker {
+    margin: 0 0 0.35rem;
+    color: #8fb6ee;
+    font-size: 0.71rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .project h3 {
+    margin: 0;
+    font-size: 1.16rem;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+
+  .project .zh {
+    margin: 0.6rem 0 0;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .project .en {
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .meta {
+    margin: 1rem 0 0;
+    padding: 0;
+    border-top: 1px solid rgba(120, 165, 255, 0.14);
+  }
+
+  .meta div {
+    padding-top: 0.65rem;
+  }
+
+  .meta div + div {
+    margin-top: 0.15rem;
+  }
+
+  .meta dt {
+    color: #8fb6ee;
+    font-size: 0.69rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .meta dd {
+    margin: 0.18rem 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .credit {
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .credit code {
+    padding: 0.08rem 0.32rem;
+    border-radius: 0.3rem;
+    background: rgba(120, 165, 255, 0.12);
+    color: #d7e7ff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+                 "Cascadia Mono", "Courier New", monospace;
+    font-size: 0.9em;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    padding: 0.16rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(90, 165, 255, 0.08);
+    color: var(--muted);
+    font-size: 0.72rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(120, 165, 255, 0.14);
+  }
+
+  .links a {
+    display: inline-block;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+    background: rgba(90, 165, 255, 0.08);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    border-color: rgba(120, 180, 255, 0.55);
+    background: rgba(90, 165, 255, 0.16);
+  }
+
+  .links a.primary {
+    border-color: rgba(120, 180, 255, 0.55);
+    background: #2f7ff0;
+    color: #ffffff;
+  }
+
+  .links a.primary:hover {
+    background: #4a91f7;
+  }
+
+  .site-footer {
+    margin-top: clamp(3rem, 8vw, 4.5rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  .site-footer p {
+    margin: 0.35rem 0 0;
+  }
+
+  .site-footer p:first-child {
+    margin-top: 0;
+  }
+
   @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.55em);
+    }
     to {
       opacity: 1;
       transform: translateY(0);
     }
   }
 
-  ::selection {
-    background: rgba(64, 148, 255, 0.35);
-    color: #ffffff;
+  @media (max-width: 480px) {
+    .page {
+      width: min(100% - 1.75rem, 62rem);
+    }
+
+    .project {
+      padding: 1.05rem;
+      border-radius: 0.85rem;
+    }
+
+    .site-header {
+      padding-left: 0.95rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .pair {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .site-header,
+    .project {
       animation: none;
       opacity: 1;
       transform: none;
     }
   }
-
-  @media (min-width: 901px) {
-    .lines {
-      max-width: 34rem;
-    }
-  }
 </style>
 </head>
 <body>
-  <main class="lines">
-    <div class="pair">
-      <p class="zh" lang="zh-CN">一个喜欢保持神秘的人。</p>
-      <p class="en" lang="en">Someone who likes to stay mysterious.</p>
-    </div>
-    <div class="pair">
-      <p class="zh" lang="zh-CN">喜欢玩游戏，尤其是《星际争霸 II》。</p>
-      <p class="en" lang="en">I enjoy gaming, especially StarCraft II.</p>
-    </div>
-    <div class="pair">
-      <p class="zh" lang="zh-CN">我知道怎么让游戏更好玩。</p>
-      <p class="en" lang="en">I know how to make games more fun.</p>
-    </div>
-  </main>
+  <div class="page">
+    <header class="site-header">
+      <p class="eyebrow">Portfolio · 2026</p>
+      <h1>Tescheauf</h1>
+      <div class="intro">
+        <p class="zh" lang="zh-CN">我是 Tescheauf，大湾区大学的学生。喜欢《星际争霸 II》，也喜欢把想法做成能玩、能用的小工具。</p>
+        <p class="en" lang="en">I'm Tescheauf, a student at Great Bay University. I like StarCraft II, and I like turning ideas into small tools that are fun to use.</p>
+      </div>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#projects"><span lang="en">Projects</span> <span lang="zh-CN">· 项目</span></a>
+        <a href="https://github.com/Tescheauf" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="projects" id="projects" aria-labelledby="projects-title">
+        <div class="section-head">
+          <h2 id="projects-title">Projects <span class="zh-label" lang="zh-CN">项目</span></h2>
+        </div>
+        <p class="section-sub">Things I built on my own and with a team. <span lang="zh-CN">我自己做的，和团队一起做的。</span></p>
+
+        <div class="project-grid">
+          <article class="project" aria-labelledby="project-labready">
+            <p class="kicker">Personal project · 个人项目</p>
+            <h3 id="project-labready">LabReady</h3>
+            <p class="zh" lang="zh-CN">一个本地聊天助手：回答实验课前的问题——教室在哪、要带什么、借用台几点关——并在你确认后保存提醒。</p>
+            <p class="en" lang="en">A local chat assistant that answers lab-prep questions — where the lab is, what to bring, when the loan desk closes — and saves a reminder after you confirm it.</p>
+            <dl class="meta">
+              <div>
+                <dt>My part · 我做的</dt>
+                <dd>Built Steps 5–7 and the local web chat page on top of the course starter. <span lang="zh-CN">在课程起始代码之上完成 Step 5–7 与本地网页界面。</span></dd>
+              </div>
+              <div>
+                <dt>Checked · 检查</dt>
+                <dd>Week 10 test table: history on/off, role prompt, yes/no reminders, restart persistence, missing-record refusal. <span lang="zh-CN">按 Week 10 测试表逐项验证。</span></dd>
+              </div>
+            </dl>
+            <ul class="tags" aria-label="Tech stack">
+              <li>Python</li>
+              <li>Local HTTP server</li>
+              <li>OpenAI-compatible API</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/Tescheauf/labready" rel="noopener">Source <span lang="zh-CN">源码</span></a>
+              <a class="primary" href="https://tescheauf.github.io/labready/" rel="noopener">Walkthrough <span lang="zh-CN">操作演示</span></a>
+            </div>
+          </article>
+
+          <article class="project" aria-labelledby="project-gbu-world">
+            <p class="kicker">Team project · 团队项目 · Final project</p>
+            <h3 id="project-gbu-world">GBU World</h3>
+            <p class="zh" lang="zh-CN">13 组（Vibe coding project group）的期末项目：一个在浏览器里参观校园的 Day tour，以及同一校园里的夜间悬疑 After the Last Bell。我是项目协调人。</p>
+            <p class="en" lang="en">The group 13 final project: a browser Day tour of the campus, and After the Last Bell, a fictional night mystery set in the same place. I was the project coordinator.</p>
+            <dl class="meta">
+              <div>
+                <dt>My part · 我做的</dt>
+                <dd>Project coordinator (Part 1 proposal and video). <span lang="zh-CN">项目协调人（Part 1 提案与视频）。</span></dd>
+              </div>
+            </dl>
+            <p class="credit">Built on the course's public teaching sample <code>greenquark/gbu-campus</code>. Not an official university tour. <span lang="zh-CN">不是官方产品。</span></p>
+            <ul class="tags" aria-label="Tech stack">
+              <li>Three.js</li>
+              <li>Browser 3D</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/Tescheauf/GBU-world" rel="noopener">Source <span lang="zh-CN">源码</span></a>
+              <a class="primary" href="https://tescheauf.github.io/GBU-world/" rel="noopener">Day tour <span lang="zh-CN">演示</span></a>
+              <a href="https://tescheauf.github.io/GBU-world/night/" rel="noopener">Night <span lang="zh-CN">夜间</span></a>
+            </div>
+          </article>
+
+          <article class="project" aria-labelledby="project-core-run">
+            <p class="kicker">Team project · 团队项目 · Week 05</p>
+            <h3 id="project-core-run">Core Run — Sky Vault</h3>
+            <p class="zh" lang="zh-CN">一个在浏览器里玩的短篇三维游戏：收集五块能量核心，带回信标。</p>
+            <p class="en" lang="en">A short 3D game in the browser: collect five power cores and bring them back to the beacon.</p>
+            <dl class="meta">
+              <div>
+                <dt>My part · 我做的</dt>
+                <dd>Game design and controller tuning (Week 05); repository, Actions workflow and Pages publishing (Week 07). <span lang="zh-CN">Week 05 游戏设计与操控调参；Week 07 仓库、Actions 工作流与 Pages 发布。</span></dd>
+              </div>
+            </dl>
+            <ul class="tags" aria-label="Tech stack">
+              <li>HTML</li>
+              <li>ES modules</li>
+              <li>Three.js r180</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/Tescheauf/core-run" rel="noopener">Source <span lang="zh-CN">源码</span></a>
+              <a class="primary" href="https://tescheauf.github.io/core-run/" rel="noopener">Play <span lang="zh-CN">试玩</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <a href="https://github.com/Tescheauf/Tescheauf.github.io" rel="noopener">Page source</a>
+        ·
+        <a href="https://github.com/Tescheauf" rel="noopener">GitHub</a>
+      </p>
+      <p>This page and its copy were produced with AI assistance and checked before publishing. <span lang="zh-CN">本页与文案在 AI 协助下完成，发布前由我核对。</span></p>
+      <p>Updated 2026-12-18 · <span lang="zh-CN">更新于 2026-12-18</span></p>
+    </footer>
+  </div>
 </body>
 </html>
